@@ -154,7 +154,7 @@ require_once __DIR__ . '/../includes/header.php';
   <div class="card">
     <div class="card-head">
       <div class="card-title" style="font-size: 18px;"><i class="fas fa-<?= $edit ? 'user-edit' : 'user-plus' ?>"></i> <?= $edit ? 'Edit Account' : 'Add New Staff' ?></div>
-      <?php if ($edit): ?><a href="staff.php" class="btn btn-ghost btn-sm"><i class="fas fa-times"></i> Cancel</a><?php endif; ?>
+      <?php if ($edit): ?><a href="staff.php" class="btn btn-ghost btn-sm" style="font-size: 14px;color:var(--red)"><i class="fas fa-times"></i> Cancel</a><?php endif; ?>
     </div>
     <div class="card-body">
       <form method="POST" class="form-grid">

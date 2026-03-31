@@ -69,7 +69,7 @@ require_once __DIR__ . '/../includes/header.php';
     <div class="breadcrumb" style="font-size: 18px;"><a href="/lms/index.php">Dashboard</a> › <a href="catalog.php">Catalog</a> › Edit</div>
     <div class="page-sub" style="font-size: 16px;"><?= h($bk['title']) ?></div>
   </div >
-  <a href="catalog.php" class="btn btn-ghost btn-sm" ><i class="fas fa-arrow-left"></i> Back</a>
+  <a href="catalog.php" class="btn btn-ghost btn-sm"  style="font-size:16px;color:var(--red)"><i class="fas fa-arrow-left"></i> Back</a>
 </div>
 
 <?php if ($errors): ?>
@@ -83,8 +83,8 @@ require_once __DIR__ . '/../includes/header.php';
 <div style="max-width:720px">
   <form method="POST" enctype="multipart/form-data">
     <div class="card">
-      <div class="card-head"  style="font-style:18px;">
-        <div class="card-title"><i class="fas fa-book-open"></i> Edit Details</div>
+      <div class="card-head" >
+        <div class="card-title"  style="font-size:18px;"><i class="fas fa-book-open" ></i> Edit Details</div>
       </div>
       <div class="card-body">
         <div style="display:grid;grid-template-columns:130px 1fr;gap:24px;align-items:start">
@@ -106,22 +106,22 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
           </div>
           <div class="form-grid">
-            <div class="form-row"  style="font: style 14px;"><label class="form-label">Title <span class="req">*</span></label>
+            <div class="form-row" ><label class="form-label"  style="font-size: 14px;">Title <span class="req">*</span></label>
               <input type="text" name="title" class="form-control" value="<?= h($_POST['title'] ?? $bk['title']) ?>" required>
             </div>
             <div class="form-grid fg2">
-              <div class="form-row"  style="font-style:14px;"><label class="form-label">Author <span class="req">*</span></label>
+              <div class="form-row" ><label class="form-label"  style="font-size: 14px;">Author <span class="req">*</span></label>
                 <input type="text" name="author" class="form-control" value="<?= h($_POST['author'] ?? $bk['author']) ?>" required>
               </div>
-              <div class="form-row"  style="font-style:14px;"><label class="form-label">ISBN</label>
+              <div class="form-row"  style="font-style:14px;"><label class="form-label"  style="font-size: 14px;">ISBN</label>
                 <input type="text" name="isbn" class="form-control" value="<?= h($_POST['isbn'] ?? $bk['isbn']) ?>">
               </div>
             </div>
             <div class="form-grid fg2">
-              <div class="form-row"  style="font-style:14px;"><label class="form-label">Publisher</label>
+              <div class="form-row"  style="font-style:14px;"><label class="form-label"  style="font-size: 14px;">Publisher</label>
                 <input type="text" name="publisher" class="form-control" value="<?= h($_POST['publisher'] ?? $bk['publisher']) ?>">
               </div>
-              <div class="form-row"  style="font-style:14px;"><label class="form-label">Category</label>
+              <div class="form-row"  style="font-style:14px;"><label class="form-label"  style="font-size: 14px;">Category</label>
                 <select name="cat" class="form-control">
                   <option value="">— Select —</option>
                   <?php foreach ($cats as $c): ?><option value="<?= $c['id'] ?>" <?= (($_POST['cat'] ?? $bk['category_id']) == $c['id']) ? 'selected' : '' ?>><?= h($c['name']) ?></option><?php endforeach; ?>
@@ -129,18 +129,18 @@ require_once __DIR__ . '/../includes/header.php';
               </div>
             </div>
             <div class="form-grid fg3">
-              <div class="form-row"  style="font-style:14px;"><label class="form-label">Year</label>
+              <div class="form-row"  style="font-style:14px;"><label class="form-label"  style="font-size: 14px;">Year</label>
                 <input type="number" name="year" class="form-control" min="1000" max="<?= date('Y') ?>" value="<?= h($_POST['year'] ?? $bk['year_published']) ?>">
               </div>
-              <div class="form-row"  style="font-style:14px;"><label class="form-label">Copies</label>
+              <div class="form-row"  style="font-style:14px;"><label class="form-label"  style="font-size: 14px;">Copies</label>
                 <input type="number" name="copies" class="form-control" min="1" value="<?= h($_POST['copies'] ?? $bk['total_copies']) ?>">
               </div>
             </div>
           </div>
         </div>
         <div style="display:flex;gap:10px;margin-top:20px;padding-top:16px;border-top:1px solid var(--border)">
-          <button type="submit" class="btn btn-primary"  style="font-style:14px;"><i class="fas fa-save"></i> Save</button>
-          <a href="catalog.php" class="btn btn-ghost"  style="font-style:14px;">Cancel</a>
+          <button type="submit" class="btn btn-primary"  style="font-size:14px;"><i class="fas fa-save"></i> Save</button>
+          <a href="catalog.php" class="btn btn-ghost"  style="font-size:14px;">Cancel</a>
         </div>
       </div>
     </div>

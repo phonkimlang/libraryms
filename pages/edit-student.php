@@ -36,13 +36,13 @@ require_once __DIR__ . '/../includes/header.php';
 ?>
 <div class="page-head">
   <div>
-    <div class="breadcrumb" style="font-size: 14px;"><a href="/lms/index.php">Dashboard</a> › <a href="students.php">Students</a> › Edit</div>
+    <div class="breadcrumb" style="font-size: 18px;"><a href="/lms/index.php">Dashboard</a> › <a href="students.php">Students</a> › Edit</div>
   </div>
-  <a href="students.php" class="btn btn-ghost btn-sm"><i class="fas fa-arrow-left"></i> Back</a>
+  <a href="students.php" class="btn btn-ghost btn-sm" style="font-size: 16px;color:var(--red)"><i class="fas fa-arrow-left"></i> Back</a>
 </div>
 
 <?php if ($errors): ?>
-  <div class="flash flash-error" style="margin-bottom:14px;border-radius:var(--radius)">
+  <div class="flash flash-error" style="margin-bottom:14px;border-radius:var(--radius);font-size:18px">
     <div><i class="fas fa-times-circle"></i>
       <ul style="margin:4px 0 0 18px"><?php foreach ($errors as $e): ?><li><?= h($e) ?></li><?php endforeach; ?></ul>
     </div>
@@ -52,27 +52,27 @@ require_once __DIR__ . '/../includes/header.php';
 <div style="max-width:600px">
   <div class="card">
     <div class="card-head">
-      <div class="card-title"><i class="fas fa-user-edit"></i> Edit Info</div>
+      <div class="card-title" style="font-size: 18px;"><i class="fas fa-user-edit"></i> Edit Info</div>
     </div>
     <div class="card-body">
       <form method="POST" class="form-grid">
-        <div class="form-row"><label class="form-label">Student ID</label>
+        <div class="form-row"><label class="form-label" style="font-size: 14px;">Student ID</label>
           <input type="text" class="form-control" value="<?= h($s['student_id']) ?>" disabled style="background:#f8fafc;color:var(--muted)">
           <div class="form-hint">Cannot be changed.</div>
         </div>
-        <div class="form-row"><label class="form-label">Full Name <span class="req">*</span></label>
+        <div class="form-row"><label class="form-label" style="font-size: 14px;">Full Name <span class="req">*</span></label>
           <input type="text" name="full_name" class="form-control" value="<?= h($_POST['full_name'] ?? $s['full_name']) ?>" required>
         </div>
         <div class="form-grid fg2">
-          <div class="form-row"><label class="form-label">Email</label>
+          <div class="form-row"><label class="form-label" style="font-size: 14px;">Email</label>
             <input type="email" name="email" class="form-control" value="<?= h($_POST['email'] ?? $s['email']) ?>">
           </div>
-          <div class="form-row"><label class="form-label">Phone</label>
+          <div class="form-row"><label class="form-label" style="font-size: 14px;">Phone</label>
             <input type="text" name="phone" class="form-control" value="<?= h($_POST['phone'] ?? $s['phone']) ?>">
           </div>
         </div>
         <div class="form-grid fg2">
-          <div class="form-row"><label class="form-label">Year</label>
+          <div class="form-row"><label class="form-label" style="font-size: 14px;">Year</label>
             <select name="class" class="form-control" style="max-width:400px">
               <option value="">-- Select Year --</option>
               <option value="year1" <?= ($_POST['class'] ?? '') === 'year1' ? 'selected' : '' ?>>Year 1</option>
@@ -82,7 +82,7 @@ require_once __DIR__ . '/../includes/header.php';
             </select>
           </div>
 
-          <div class="form-row"><label class="form-label">Department</label>
+          <div class="form-row"><label class="form-label" style="font-size: 14px;">Department</label>
             <select name="department" class="form-control" style="max-width:400px">
               <option value="">-- Select Department --</option>
               <option value="cs" <?= ($_POST['department'] ?? '') === 'cs' ? 'selected' : '' ?>>Computer Science</option>
@@ -100,7 +100,7 @@ require_once __DIR__ . '/../includes/header.php';
           </div>
         </div>
         
-        <div class="form-row"><label class="form-label">Status</label>
+        <div class="form-row"><label class="form-label" style="font-size: 14px;">Status</label>
           <select name="status" class="form-control" style="max-width:180px">
             <option value="active" <?= (($_POST['status'] ?? $s['status']) === 'active')   ? 'selected' : '' ?>>Active</option>
             <option value="inactive" <?= (($_POST['status'] ?? $s['status']) === 'inactive') ? 'selected' : '' ?>>Inactive</option>
@@ -108,8 +108,8 @@ require_once __DIR__ . '/../includes/header.php';
           </select>
         </div>
         <div style="display:flex;gap:10px">
-          <button type="submit" class="btn btn-primary"><i class="fas fa-save"></i> Save</button>
-          <a href="students.php" class="btn btn-ghost">Cancel</a>
+          <button type="submit" class="btn btn-primary"style="font-size: 14px;"><i class="fas fa-save"></i> Save</button>
+          <a href="students.php" class="btn btn-ghost" style="font-size: 14px;">Cancel</a>
         </div>
       </form>
     </div>
