@@ -13,7 +13,7 @@
 
     <!-- Sidebar -->
     <aside class="sidebar" id="sidebar">
-      <div class="sidebar-logo" style="margin-left: 0px;">
+      <div class="sidebar-logo">
         <div class="auth-icon"><i class="fa-solid fa-book-open-reader fa-xl" style="color: rgb(255, 255, 255);"></i></div>
         <div>
           <div class="logo-text" style="font-family: 'Times New Roman', Times, serif; font-size: 24px; margin-right: 20px;"><?= APP_NAME ?></div>

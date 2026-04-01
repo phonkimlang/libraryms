@@ -22,7 +22,7 @@ if ($_SERVER['REQUEST_METHOD']==='POST') {
 <div class="auth-wrap">
   <div class="auth-card">
     <div class="auth-top" >
-      <div class="auth-icon" style="display:flex;align-items:center;"><i class="fa-solid fa-book-open-reader fa-2xl" style="color: rgb(255, 255, 255);"></i></div>
+      <div class="auth-icon" ><i class="fa-solid fa-book-open-reader fa-2xl" style="color: rgb(255, 255, 255);"></i></div>
       <div class="auth-title"><?= APP_FULL_NAME ?></div>
       <div class="auth-sub">Staff &amp; Administrator Portal</div>
     </div>

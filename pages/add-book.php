@@ -13,9 +13,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   $cat    = (int)($_POST['cat'] ?? 0);
   $year   = (int)($_POST['year'] ?? 0);
   $copies = max(1, (int)($_POST['copies'] ?? 1));
-
-  $desc   = trim($_POST['description'] ?? '');
-
   if (!$title)  $errors[] = 'Title is required.';
   if (!$author) $errors[] = 'Author is required.';
   if ($isbn) {
@@ -34,8 +31,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   }
 
   if (!$errors) {
-    db()->prepare("INSERT INTO books (isbn,title,author,publisher,category_id,year_published,total_copies,available_copies,description,cover_image) VALUES (?,?,?,?,?,?,?,?,?,?)")
-      ->execute([$isbn ?: null, $title, $author, $pub, $cat ?: null, $year ?: null, $copies, $copies, $desc, $cover ?: null]);
+    db()->prepare("INSERT INTO books (isbn,title,author,publisher,category_id,year_published,total_copies,available_copies,cover_image) VALUES (?,?,?,?,?,?,?,?,?)")
+      ->execute([$isbn ?: null, $title, $author, $pub, $cat ?: null, $year ?: null, $copies, $copies, $cover ?: null]);
     flash('success', "Book \"$title\" added.");
     header('Location: catalog.php');
     exit;
